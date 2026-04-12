@@ -341,8 +341,10 @@ class Component:
                     context.update(component.args)
                     html += await page.components[self.tag].copy().render(page, context, prevs+[RenderedComponent.from_component(
                         ''.join([
-                                await var_pattern_apply_content(subchild, context, page, prevs+[self]) if type(subchild) is str else await subchild.render(page, context, prevs+[self])
-                                for subchild in self
+                            await var_pattern_apply_content(subchild, context, page, prevs+[self])
+                            if type(subchild) is str else
+                            await subchild.render(page, context, prevs+[self])
+                            for subchild in self
                         ]), self
                     )])
         html += f'</{tag}>' if not INSTRUCTION_PATTERN.findall(tag) and not self.is_def() else ''
