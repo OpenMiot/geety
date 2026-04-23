@@ -133,8 +133,8 @@ class Component:
                 for arg in component.find_all_by_tag('{Geety}Arg')
             }, context, page, prevs+[self]))
             if component.is_def():
-                self.args.pop('id', None)
-                self.args.pop('class', None)
+                #self.args.pop('id', None)
+                #self.args.pop('class', None)
                 merge_dicts(signature, eval_args(await var_pattern_apply_args(self.args, context, page, prevs+[self])))
                 merge_dicts(context, signature)
         cargs = await var_pattern_apply_args(component.args, context, page, prevs+[self])
@@ -316,7 +316,8 @@ class Component:
                         (await onchange.render(page, context, prevs+[self, prop])).strip() if onchange else None,
                         pargs
                     ))
-                    page.add_script('try{'+f'({prev.properties[-1].onchange})(G.$(".{prevs[-2].uid}"), "{json.loads(prev.args.get('{Fobox}Properties', '{}')).get(prev.properties[-1].key, '')}")'+'}catch(e){console.warn("%cFailed to load Fobox Property\\n","font-size:x-large",e)}')
+                    if '{Fobox}Properties' in prev.args:
+                        page.add_script('try{'+f'({prev.properties[-1].onchange})(G.$(".{prevs[-2].uid}"), "{json.loads(prev.args.get('{Fobox}Properties', '{}')).get(prev.properties[-1].key, '').replace('\n', '\\n')}")'+'}catch(e){console.warn("%cFailed to load Fobox Property\\n","font-size:x-large",e)}')
             case '{Fobox}PropertyOnLoad' | '{Fobox}PropertyOnChange' | '{Fobox}PropertyArg' | '{Fobox}PropertyValue':
                 for child in self:
                     if type(child) is str:

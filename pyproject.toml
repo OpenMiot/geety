@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geety"
-version = "0.0.6"
+version = "0.0.8"
 description = "XML based web-language"
 requires-python = ">=3.14"
 authors = [{ name = "Mark Radin", email = "openmiot@gmail.com" }]
@@ -12,6 +12,7 @@ authors = [{ name = "Mark Radin", email = "openmiot@gmail.com" }]
 [project.optional-dependencies]
 orm = ["fobox-orm"]
 postgres = ["fobox-orm[postgres]"]
+sqlite = ["fobox-orm[sqlite]"]
 full = ["fobox-orm[full]"]
 
 [tool.setuptools.packages.find]
